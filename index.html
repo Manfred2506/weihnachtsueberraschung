@@ -22,9 +22,9 @@ button:hover{background:#fff0cf}
 <main>
 <section id="intro">
 <div class="heart">♥</div>
-<h1>Frohe Weihnachten, mein Schatz!</h1>
+<h1>Frohe Weihnachten, Natalie</h1>
 <p>Ich liebe dich.</p>
-<p>Du bist das schönste Geschenk in meinem Leben.</p>
+<p>Zipfiklatscher.</p>
 <p class="small">Eine kleine Überraschung wartet auf dich ...</p>
 <p id="countdown" aria-live="off">Noch 10 Sekunden</p>
 </section>
@@ -33,9 +33,9 @@ button:hover{background:#fff0cf}
 <h1>Du hast die Wahl!</h1>
 <p>Ich schenke dir einen unvergesslichen Abend mit mir.</p>
 <p>Such dir eines dieser drei Konzerte aus:</p>
-<button onclick="choose(1)">Konzert 1 – Künstler A</button>
-<button onclick="choose(2)">Konzert 2 – Künstler B</button>
-<button onclick="choose(3)">Konzert 3 – Künstler C</button>
+<button onclick="choose(1)">Konzert 1 – Ami Warning A</button>
+<button onclick="choose(2)">Konzert 2 – SYMPHONIACS B</button>
+<button onclick="choose(3)">Konzert 3 – Seiler und Speer C</button>
 <p class="small">Egal welches du wählst, Hauptsache wir erleben es zusammen.</p>
 </section>
 <section id="result">
@@ -63,7 +63,7 @@ choice.style.display='block';
 }
 },1000);
 function choose(n){
-const labels=['Konzert 1 – Künstler A','Konzert 2 – Künstler B','Konzert 3 – Künstler C'];
+const labels=['Konzert 1 – Ami Warning A','Konzert 2 – SYMPHONIACS B','Konzert 3 – Seiler und Speer C'];
 document.getElementById('selected').textContent=labels[n-1];
 choice.style.display='none';
 result.style.display='block';

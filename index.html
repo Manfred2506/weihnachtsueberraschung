@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Überraschung für dich</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at top,#8c243f,#300a20 75%);color:#fff6e9;font-family:Georgia,serif;text-align:center;padding:24px}
+main{width:100%;max-width:520px;padding:40px 24px;border:1px solid #cda76c;border-radius:24px;background:#ffffff0d;box-shadow:0 15px 50px #16000a66}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.2;color:#f6d89c}
+h2{color:#f6d89c}
+p{font-size:19px;line-height:1.6}
+.heart{font-size:48px;color:#ff8ca4}
+.small{font-size:15px;color:#ead6cb}
+button{display:block;width:100%;padding:17px;margin:14px 0;background:#f2d39b;color:#401022;border:0;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+button:hover{background:#fff0cf}
+#choice,#result{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+<div class="heart">♥</div>
+<h1>Frohe Weihnachten, mein Schatz!</h1>
+<p>Ich liebe dich.</p>
+<p>Du bist das schönste Geschenk in meinem Leben.</p>
+<p class="small">Eine kleine Überraschung wartet auf dich ...</p>
+<p id="countdown" aria-live="off">Noch 10 Sekunden</p>
+</section>
+<section id="choice">
+<div class="heart">♥</div>
+<h1>Du hast die Wahl!</h1>
+<p>Ich schenke dir einen unvergesslichen Abend mit mir.</p>
+<p>Such dir eines dieser drei Konzerte aus:</p>
+<button onclick="choose(1)">Konzert 1 – Künstler A</button>
+<button onclick="choose(2)">Konzert 2 – Künstler B</button>
+<button onclick="choose(3)">Konzert 3 – Künstler C</button>
+<p class="small">Egal welches du wählst, Hauptsache wir erleben es zusammen.</p>
+</section>
+<section id="result">
+<div class="heart">♥</div>
+<h1>Wie schön!</h1>
+<h2 id="selected"></h2>
+<p>Ich freue mich auf diesen besonderen Abend mit dir.</p>
+<p>Ich liebe dich! ♥</p>
+<button onclick="back()">Andere Auswahl ansehen</button>
+</section>
+</main>
+<script>
+const intro=document.getElementById('intro');
+const choice=document.getElementById('choice');
+const result=document.getElementById('result');
+const countdown=document.getElementById('countdown');
+let remaining=10;
+const timer=setInterval(()=>{
+remaining--;
+countdown.textContent='Noch '+remaining+' Sekunden';
+if(remaining<=0){
+clearInterval(timer);
+intro.style.display='none';
+choice.style.display='block';
+}
+},1000);
+function choose(n){
+const labels=['Konzert 1 – Künstler A','Konzert 2 – Künstler B','Konzert 3 – Künstler C'];
+document.getElementById('selected').textContent=labels[n-1];
+choice.style.display='none';
+result.style.display='block';
+}
+function back(){
+result.style.display='none';
+choice.style.display='block';
+}
+</script>
+</body>
+</html>
